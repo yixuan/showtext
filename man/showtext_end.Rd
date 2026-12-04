@@ -5,9 +5,14 @@
 \alias{showtext.end}
 \title{Turning Off 'showtext' Text Rendering}
 \usage{
-showtext_end()
+showtext_end(gc = TRUE)
 
-showtext.end()
+showtext.end(gc = TRUE)
+}
+\arguments{
+\item{gc}{A single logical value. If \code{TRUE} (the default), run
+garbage collection after restoring the device. If \code{FALSE}, collection
+is left to R, which may delay freeing the saved device data.}
 }
 \description{
 The two versions of this function are equivalent, but the
