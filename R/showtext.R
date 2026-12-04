@@ -284,28 +284,34 @@ showtext.begin = function()
 #' active device should be the same as the one when you call
 #' \code{\link{showtext_begin}()}, or an error will be issued.
 #' See the example in \code{\link{showtext_begin}()}.
+#'
+#' @param gc A single logical value. If \code{TRUE} (the default), run
+#'   garbage collection after restoring the device. If \code{FALSE}, collection
+#'   is left to R, which may delay freeing the saved device data.
 #' 
 #' @export
 #' 
 #' @author Yixuan Qiu <\url{https://statr.me/}>
 #' 
 #' @seealso \code{\link{showtext_begin}()}
-showtext_end = function()
+showtext_end = function(gc = TRUE)
 {
+    if(!is.logical(gc) || length(gc) != 1L || is.na(gc))
+        stop("'gc' must be a single non-missing logical value")
     if(dev.cur() == 1) stop("no active graphics device")
     
     dev_id = .Call(showtext_end_c)
     rm(list = dev_id, envir = .pkg.env$.devs)
-    gc()
+    if(gc) base::gc()
     invisible(NULL)
 }
 
 #' @rdname showtext_end
 #' @export
-showtext.end = function()
+showtext.end = function(gc = TRUE)
 {
     deprecate_message_once("showtext.end()", "showtext_end()")
-    showtext_end()
+    showtext_end(gc = gc)
 }
 
 
